@@ -271,11 +271,16 @@
     "8": "Arizen Bio Labs is running a crazy BOGO right now. You buy one, you get the second one free, and you can mix and match. And they were already one of the most affordable brands out there. Everything is third-party tested, the quality is top tier, and their customer service is the best I've dealt with. A real person answers you within minutes. Ever since I found them, I haven't ordered anywhere else. Like, the deal is insane. I'll leave the link for you to grab it.",
     "9": "Arizen Bio Labs is running a BUY ONE, GET ONE FREE deal right now, and it won't last long! Here's why me and hundreds of researchers have trusted Arizen. One in three of their customers comes back for more, they have 4.8 star reviews, free shipping on orders over $200, and a rewards program where you earn points toward your next purchase. Their customer service is also amazing. You message them, and they actually respond, sometimes within minutes. Honestly, ever since I found Arizen, I haven't had a reason to use another company. I'll leave the link below so you can check them out and take advantage of the BOGO deal, because it ends Sunday."
   };
+  // ?s=new opens an empty box, ignoring whatever this phone used last.
   function presetScript() {
-    try { var k = new URLSearchParams(location.search).get("s"); return k && PRESETS[k] ? PRESETS[k] : null; }
-    catch (e) { return null; }
+    try {
+      var k = new URLSearchParams(location.search).get("s");
+      if (k === "new") return "";
+      return k && PRESETS[k] ? PRESETS[k] : null;
+    } catch (e) { return null; }
   }
-  scriptBox.value = presetScript() || decodeHash() || load("script") || "";
+  var preset = presetScript();
+  scriptBox.value = preset !== null ? preset : (decodeHash() || load("script") || "");
 
   // Settings
   var speed = $("speed"), size = $("size"), boxH = $("boxH"), softAmt = $("softAmt");
